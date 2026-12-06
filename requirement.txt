@@ -1,5 +1,4 @@
-streamlit
-pandas
-openpyxl
-jieba
-scikit-learn
+streamlit>=1.40,<2
+pandas>=2.0,<4
+jieba==0.42.1
+scikit-learn>=1.4,<2
