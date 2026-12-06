@@ -1,0 +1,18 @@
+/* 網站美編：可直接調整顏色、字型、圓角 */
+.stApp {background:#faf7ef;color:#173e35;}
+[data-testid="stSidebar"] {background:#e9efe4;}
+.block-container {max-width:1080px;padding-top:2.4rem;padding-bottom:3rem;}
+h1,h2,h3 {color:#173e35;letter-spacing:-.025em;}
+.hero {background:#173e35;color:white;border-radius:25px;padding:clamp(25px,5vw,56px);margin-bottom:18px;}
+.hero .eyebrow {color:#cfdfc8;font-size:.75rem;letter-spacing:.16em;font-weight:700;}
+.hero .headline {font-size:clamp(2rem,5vw,3.5rem);font-weight:850;line-height:1.25;margin:18px 0;}
+.hero .headline span {color:#f6d578;}
+.hero p {color:#e3eadf;font-size:1.05rem;margin:0;}
+.feature {border-radius:18px;padding:22px;min-height:145px;margin:8px 0;}
+.feature .num {font-size:.78rem;letter-spacing:.14em;font-weight:700;color:#526d60;}
+.feature h3 {margin:8px 0;font-size:1.25rem;}
+.feature p {margin:0;color:#40594e;font-size:.94rem;}
+.section-label {color:#537262;font-size:.78rem;letter-spacing:.14em;font-weight:700;margin-top:10px;}
+.stButton>button {border-radius:12px;font-weight:650;border:1px solid #a1b7a5;}
+.stButton>button[kind="primary"] {background:#173e35;color:white;border-color:#173e35;}
+[data-testid="stAlert"] {border-radius:12px;}
