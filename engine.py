@@ -8,10 +8,58 @@ try:
     import jieba
 except ImportError:
     jieba = None  # 本機未安裝時可測試基本流程；正式部署 requirements 會安裝
+# 資料庫位置
 DATA = Path(__file__).parent / 'data'
 
+# 讀取 Excel 檔案
+def read_excel(path):
+    return pd.read_excel(
+        path,
+        engine='openpyxl',
+        dtype=str,
+        keep_default_na=False
+    )
+
+# 自動讀取 Excel 或 CSV 資料
 def load(name):
-    return pd.read_csv(DATA / (name+'.csv'), dtype=str, keep_default_na=False, encoding='utf-8-sig')
+
+    # 如果有同名資料夾，合併其中的 Excel 檔案
+    folder = DATA / name
+
+    if folder.is_dir():
+        files = sorted(
+            f for f in folder.glob('*.xlsx')
+            if not f.name.startswith('~$')
+        )
+
+        if files:
+            tables = [read_excel(f) for f in files]
+            return pd.concat(
+                tables,
+                ignore_index=True
+            ).fillna('')
+
+    # 優先讀取 Excel 檔案
+    xlsx_path = DATA / (name + '.xlsx')
+
+    if xlsx_path.exists():
+        return read_excel(xlsx_path)
+
+    # 如果沒有 Excel，就讀取原本的 CSV
+    csv_path = DATA / (name + '.csv')
+
+    if csv_path.exists():
+        return pd.read_csv(
+            csv_path,
+            dtype=str,
+            keep_default_na=False,
+            encoding='utf-8-sig'
+        )
+
+    # 找不到資料時顯示錯誤
+    raise FileNotFoundError(
+        f'找不到資料檔案：{name}'
+    )
 
 def parts(s):
     return [x.strip() for x in re.split(r'[｜|、;；]', str(s)) if x.strip()]
