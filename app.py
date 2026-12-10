@@ -6,16 +6,17 @@ from pathlib import Path
 import html
 import pandas as pd
 import streamlit as st
+print("DEBUG: app.py started", flush=True)
 from engine import load, parts, normalize, lookup_terms, risk_matches, extract, rank_clauses
-
+print("DEBUG: engine imported", flush=True)
 # 01｜網站基本設定與資料庫讀取
 st.set_page_config(page_title='初級大人保險交戰守則',page_icon='🛡️',layout='wide',initial_sidebar_state='collapsed')
 st.markdown('<style>'+ (Path(__file__).parent/'style.css').read_text(encoding='utf-8')+'</style>',unsafe_allow_html=True)
 try:
     knowledge=load('insurance_types'); glossary=load('glossary'); synonyms=load('synonyms'); scenarios=load('scenarios'); clauses=load('clauses')
 except (OSError, ValueError, pd.errors.ParserError) as e:
-   st.error(f'資料庫無法讀取：{e}')
-st.stop()
+    st.error(f'資料庫無法讀取：{e}')
+    st.stop()
 PAGES=['首頁','保險新手村','大人該保什麼？','保險人話翻譯機','保單解碼器','出事了！我的保單有用嗎？']
 DESCS=['從零開始認識四大保險','探索與自己生活相關的保險','專業術語與相似詞彙解析','拆解複雜的保險條款','描述發生的事情，查詢可能相關的保障及條款。']
 COLORS=['#e8efe4','#f6ecd2','#f2e7dc','#e5e9f3','#f6d578']
